@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f5f0eb;
+  --surface: #ffffff;
+  --text: #1a1714;
+  --accent: #8b3a1e;
+  --muted: #9e9087;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --font-heading: var(--font-playfair);
+  --font-sans: var(--font-inter);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+@layer components {
+  .btn-primary,
+  .btn-ghost {
+    display: inline-block;
+    font-family: var(--font-inter);
+    font-weight: 500;
+    font-size: 0.875rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    border: 1px solid var(--accent);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  .btn-primary {
+    background-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background-color: transparent;
+    color: var(--accent);
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--accent);
+  }
+
+  .btn-ghost:hover {
+    background-color: var(--accent);
+    color: #ffffff;
+  }
+}
