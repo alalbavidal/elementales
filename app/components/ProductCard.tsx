@@ -10,8 +10,7 @@ export default function ProductCard({ product }: { product: Product }) {
   return (
     <Link href={`/store/${product.slug.current}`} className="group block">
       {/* Image */}
-      <div className="relative aspect-[4/5] overflow-hidden bg-bg">
-        {imageUrl ? (
+          <div className="relative aspect-[4/5] overflow-hidden bg-bg" style={{ position: "relative" }}>        {imageUrl ? (
           <Image
             src={imageUrl}
             alt={product.name}

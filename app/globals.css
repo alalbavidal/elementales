@@ -6,6 +6,13 @@
   --text: #1a1714;
   --accent: #8b3a1e;
   --muted: #9e9087;
+  
+  --moss: #607848;
+  --olive: #789048;
+  --sage: #C0D860;
+  --sage-glow: #C0D860;
+  --cream: #F0F0D8;
+  --earth: #604848;
 }
 
 @theme inline {
@@ -14,7 +21,14 @@
   --color-text: var(--text);
   --color-accent: var(--accent);
   --color-muted: var(--muted);
-  --font-heading: var(--font-playfair);
+  --color-moss: var(--moss);
+  --color-olive: var(--olive);
+  --color-sage: var(--sage);
+  --color-sage-glow: var(--sage-glow);
+  --color-cream: var(--cream);
+  --color-earth: var(--earth);
+  
+   --font-heading: var(--font-baskervville);
   --font-sans: var(--font-inter);
 }
 
@@ -34,9 +48,7 @@ body {
     text-transform: uppercase;
     padding: 1rem 2.5rem;
     border: 1px solid var(--accent);
-    transition:
-      background-color 0.2s,
-      color 0.2s;
+    transition: background-color 0.2s, color 0.2s;
   }
 
   .btn-primary {
@@ -58,4 +70,53 @@ body {
     background-color: var(--accent);
     color: #ffffff;
   }
+  
+  .badge-magic {
+    background-color: var(--moss);
+    color: var(--cream);
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .card-magic {
+    background-color: var(--cream);
+    border: 1px solid var(--olive);
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+  }
+  
+  .card-magic:hover {
+    transform: translateY(-4px);
+    border-color: var(--moss);
+    box-shadow: 0 10px 25px -5px rgba(96, 120, 72, 0.2);
+  }
+  
+  .divider-magic {
+    height: 2px;
+    background: linear-gradient(90deg, var(--sage), var(--olive), var(--moss));
+    width: 80px;
+    margin: 1rem 0;
+  }
+}
+
+/* Animaciones mágicas */
+@keyframes shimmer {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes gemPulse {
+  0%, 100% { transform: rotate(45deg) scale(1); }
+  50% { transform: rotate(45deg) scale(1.25); }
+}
+
+@keyframes floatRune {
+  0%   { transform: translateY(100vh) rotate(0deg);   opacity: 0; }
+  10%  { opacity: 0.055; }
+  90%  { opacity: 0.055; }
+  100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
 }
